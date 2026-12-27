@@ -1,0 +1,42 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Old project directory (duplicate)
+z/
+
+# Temporary inspection documents
+PHASE_2_2_INDEX_CSS_INSPECTION.md
+
+# Unused assets
+public/images/hero-placeholder.svg
+public/images/projects/attendance.svg
+public/images/projects/machine-learning.svg
+public/images/projects/powerbee.svg
+public/images/profile/Modern Portrait with Orange Accents.png
+public/PORTFOLIO LOGO.jpeg
+src/assets/hero.png
+src/assets/react.svg
+src/assets/vite.svg
+src/App.css

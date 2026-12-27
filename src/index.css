@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  /* Light mode theme variables (default) */
+  html {
+    --color-primary: #FAFAF7;
+    --color-secondary: #FFFFFF;
+    --color-text: #171717;
+    --color-secondaryText: #555B63;
+    --color-muted: #858585;
+    --color-accent: #F07824;
+    --color-accentSecondary: #C95712;
+    --color-border: #E8E5E0;
+    --shadow-card: 0 8px 30px -6px rgba(23, 32, 51, 0.06);
+    --shadow-hover: 0 12px 40px -8px rgba(37, 99, 235, 0.12);
+  }
+
+  /* Dark mode theme variables */
+  html.dark {
+    --color-primary: #121212;
+    --color-secondary: #1F1F1F;
+    --color-text: #F5F5F5;
+    --color-secondaryText: #B8B8B8;
+    --color-muted: #858585;
+    --color-accent: #F07824;
+    --color-accentSecondary: #FF914D;
+    --color-border: #333333;
+    --shadow-card: 0 8px 30px -6px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 12px 40px -8px rgba(0, 0, 0, 0.4);
+  }
+
+  body {
+    @apply bg-primary text-text antialiased selection:bg-accent selection:text-white;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--color-primary);
+    color: var(--color-text);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    color: #171717;
+  }
+
+  html.dark h1,
+  html.dark h2,
+  html.dark h3,
+  html.dark h4 {
+    color: #F5F5F5;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 rounded;
+  }
+}
+
+@layer components {
+  .container-section {
+    @apply px-6 py-16 max-w-7xl mx-auto;
+  }
+
+  .section-header {
+    @apply text-center mb-16;
+  }
+
+  .section-header h2 {
+    @apply text-3xl md:text-4xl font-bold text-text mb-4 tracking-tight;
+  }
+
+  .section-header p {
+    @apply text-secondaryText text-lg md:text-xl max-w-2xl mx-auto leading-relaxed;
+  }
+
+  .card {
+    @apply rounded-card border border-border shadow-card hover:shadow-hover transition-all duration-300 ease-out;
+    background-color: var(--color-secondary);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-white text-sm font-medium rounded-lg transition-all duration-200 hover:shadow-hover active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-accentSecondary);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 border text-sm font-medium rounded-lg transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    border-color: var(--color-border);
+    color: var(--color-text);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--color-accent);
+    color: #FFFFFF;
+    border-color: var(--color-accent);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-lg transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    color: var(--color-secondaryText);
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--color-accent);
+    color: #FFFFFF;
+    border-color: var(--color-accent);
+  }
+
+  .nav-link {
+    @apply text-sm font-medium transition-colors duration-200 hover:bg-accent px-3 py-2 rounded-md;
+    color: var(--color-secondaryText);
+  }
+
+  .nav-link:hover {
+    color: var(--color-accent);
+  }
+
+  .nav-link-active {
+    color: var(--color-accent);
+    background-color: rgba(240, 120, 36, 0.1);
+  }
+
+  .skill-badge {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition-all duration-200;
+    border-color: var(--color-border);
+    background-color: var(--color-secondary);
+    color: var(--color-secondaryText);
+  }
+
+  .skill-badge:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background-color: rgba(240, 120, 36, 0.05);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
