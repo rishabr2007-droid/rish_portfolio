@@ -1,43 +1,55 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { GraduationCap, Calendar, Percent } from 'lucide-react'
+import { GraduationCap, Code, Monitor, BarChart3 } from 'lucide-react'
+
+const timelineIcons = {
+  code: Code,
+  monitor: Monitor,
+  chart: BarChart3,
+  grad: GraduationCap
+}
 
 export default function Education() {
   const isReducedMotion = useReducedMotion()
 
   const revealVariants = {
     hidden: { opacity: 0, y: isReducedMotion ? 0 : 24 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
   }
 
-  const education = [
+  const timeline = [
     {
-      level: 'Current Degree',
-      degree: 'B.Sc. Computer Science with Data Analytics',
-      institution: 'Sri Ramakrishna College of Arts and Science',
-      duration: '2025–2028 (Expected)',
-      metricLabel: 'CGPA',
-      metricValue: '8.0',
-      icon: GraduationCap
+      year: '2025 – 2026',
+      label: 'Year 1',
+      status: 'completed',
+      title: 'Foundations of Computing & Data',
+      icon: 'code'
     },
     {
-      level: 'Higher Secondary',
-      degree: 'Government Higher Secondary School',
-      institution: 'Tamil Nadu State Board',
-      duration: '2025',
-      metricLabel: 'Percentage',
-      metricValue: '89.17%',
-      icon: Calendar
+      year: '2026 – 2027',
+      label: 'Year 2',
+      status: 'completed',
+      title: 'Core Computer Science & Statistics',
+      icon: 'monitor'
     },
     {
-      level: 'SSLC',
-      degree: 'Government Higher Secondary School',
-      institution: 'Tamil Nadu State Board',
-      duration: '2023',
-      metricLabel: 'Percentage',
-      metricValue: '86%',
-      icon: Percent
+      year: '2027 – 2028',
+      label: 'Year 3',
+      status: 'upcoming',
+      title: 'Advanced Analytics & Capstone',
+      icon: 'chart'
+    },
+    {
+      year: 'Expected 2028',
+      label: 'Degree',
+      status: 'completed-degree',
+      title: "B.Sc. Computer Science with Data Analytics",
+      icon: 'grad'
     }
   ]
+
+  const lastCompletedIndex = timeline.findLastIndex(
+    (item) => item.status === 'completed'
+  )
 
   return (
     <section id="education" className="container-section">
@@ -47,58 +59,111 @@ export default function Education() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.1 }}
-          className="text-3xl md:text-4xl font-bold text-text dark:text-dark mb-4 tracking-tight"
+          className="text-3xl md:text-4xl font-bold text-text dark:text-dark mb-6 tracking-tight"
         >
           Education
         </motion.h2>
       </div>
 
-      <div className="flex flex-col gap-5">
-        {education.map((edu, index) => (
-          <motion.div
-            key={edu.level}
-            initial="hidden"
-            animate="visible"
-            variants={revealVariants}
-            transition={{ delay: 0.2 + index * 0.1 }}
-            whileHover={{ x: -10 }}
-            className="card p-8 flex flex-col md:flex-row items-start gap-8 group"
-          >
-            <div
-              className="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center text-accent flex-shrink-0"
+      <div className="relative max-w-3xl mx-auto">
+        {timeline.map((item, index) => {
+          const isLast = index === timeline.length - 1
+          const isCompleted = item.status === 'completed'
+          const isDegree = item.status === 'completed-degree'
+          const isHighlight = isCompleted || isDegree
+          const Icon = timelineIcons[item.icon] ?? GraduationCap
+
+          const lineColor = index <= lastCompletedIndex
+            ? 'bg-accent dark:bg-accentSecondary'
+            : 'bg-border dark:border-dark-border'
+
+          return (
+            <motion.div
+              key={item.year}
+              initial="hidden"
+              animate="visible"
+              variants={revealVariants}
+              transition={{ delay: 0.2 + index * 0.1 }}
+              className={`relative pl-[64px] pb-8 ${isLast ? 'pb-0' : ''} group`}
             >
-              <edu.icon className="w-7 h-7" />
-            </div>
-            <div className="flex-1">
-              <div className="flex items-baseline gap-3 mb-1">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-secondaryText dark:text-dark-secondaryText">
-                  {edu.level}
-                </span>
-                <span className="text-xs font-medium text-accentSecondary dark:text-accentSecondary ml-auto">
-                  {edu.duration}
-                </span>
+              {/* Timeline line segment */}
+              <div
+                className={`absolute left-[30px] top-0 bottom-0 w-1 ${lineColor}`}
+                aria-hidden="true"
+              />
+
+              {/* Timeline node */}
+              <div
+                className={`absolute -left-[10px] top-[4px] w-7 h-7 rounded-full flex items-center justify-center border-2 z-10 ${
+                  isHighlight
+                    ? 'bg-accent border-accent text-white'
+                    : 'bg-secondary dark:bg-secondary border-border dark:border-dark-border text-accent dark:text-accentSecondary'
+                }`}
+              >
+                <Icon className="w-4 h-4" />
               </div>
-              <h3 className="font-heading font-bold text-lg text-text dark:text-dark mb-1">
-                {edu.degree}
-              </h3>
-              <p className="text-secondaryText dark:text-dark-secondaryText text-sm mb-4">
-                {edu.institution}
-              </p>
-              <div className="flex items-center gap-4 pt-4 border-t border-border dark:border-dark-border">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-border dark:border-dark-border flex items-center justify-center text-accent font-bold text-xs">
-                    {edu.metricLabel.charAt(0)}
-                  </div>
-                  <span className="font-semibold text-text dark:text-dark">{edu.metricLabel}:</span>
+
+              <div className="flex items-start gap-3">
+                {/* Year badge */}
+                <div
+                  className={`flex-shrink-0 text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full border ${
+                    isHighlight
+                      ? 'bg-accent text-white border-accent'
+                      : 'bg-secondary dark:bg-secondary border-border dark:border-dark-border text-secondaryText dark:text-dark-secondaryText'
+                  }`}
+                >
+                  {item.label}
                 </div>
-                <span className="font-heading font-bold text-lg text-accent dark:text-accentSecondary">
-                  {edu.metricValue}
-                </span>
+
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-baseline gap-2 mb-1">
+                    <span
+                      className={`text-sm font-semibold tracking-wider ${
+                        isHighlight ? 'text-accent dark:text-accentSecondary' : 'text-text dark:text-dark'
+                      }`}
+                    >
+                      {item.year}
+                    </span>
+                    <span className="text-[9px] font-semibold uppercase tracking-wider text-secondaryText dark:text-dark-secondaryText">
+                      {isHighlight ? 'Completed' : 'Upcoming'}
+                    </span>
+                  </div>
+                  <h3
+                    className={`font-heading font-bold text-base text-text dark:text-dark mb-0 ${
+                      isHighlight ? 'text-accentSecondary dark:text-accentSecondary' : ''
+                    }`}
+                  >
+                    {item.title}
+                  </h3>
+                </div>
               </div>
-            </div>
-          </motion.div>
-        ))}
+            </motion.div>
+          )
+        })}
       </div>
+
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={revealVariants}
+        transition={{ delay: 0.5 }}
+        className="mt-8 p-6 rounded-2xl border border-border dark:border-dark-border bg-secondary dark:bg-secondary shadow-card"
+      >
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent shrink-0">
+            <GraduationCap className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="font-heading font-bold text-base text-text dark:text-dark mb-1">
+              Qualification Summary
+            </h3>
+            <p className="text-secondaryText dark:text-dark-secondaryText text-sm leading-relaxed">
+              <strong>B.Sc. Computer Science with Data Analytics</strong> — Sri Ramakrishna College of Arts and
+              Science &bull; Expected <strong>2028</strong> &bull; CGPA <strong>8.0</strong>
+            </p>
+          </div>
+        </div>
+      </motion.div>
     </section>
   )
 }

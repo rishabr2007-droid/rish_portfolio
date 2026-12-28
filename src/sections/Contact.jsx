@@ -1,7 +1,25 @@
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Mail, Phone, MapPin, ArrowRight, ExternalLink } from 'lucide-react'
+import { Mail, MapPin, ArrowRight, ExternalLink } from 'lucide-react'
 import { LinkedInIcon, GithubIcon } from '../components/Icons'
+
+const WhatsAppIcon = ({ size = 20, color = 'currentColor', ...props }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    <path d="M22 12c0-4.7-3.8-8.5-8.5-8.5-4.7 0-8.5 3.8-8.5 8.5 0 3.3 1.7 6.2 4.3 7.8l-1.1 4c-.2.6 0 1.1.5 1.3h4c.6 0 1.1-.2 1.3-.5l4-1c1.5-2.7 2-6.1 1.3-9" />
+    <circle cx="12" cy="13" r="2" />
+  </svg>
+)
 
 export default function Contact() {
   const isReducedMotion = useReducedMotion()
@@ -29,11 +47,11 @@ export default function Contact() {
       clickable: true
     },
     {
-      icon: Phone,
-      label: 'Phone',
+      icon: WhatsAppIcon,
+      label: 'WhatsApp',
       value: '+91 8122242034',
-      href: null,
-      clickable: false
+      href: 'https://wa.me/918122242034',
+      clickable: true
     },
     {
       icon: MapPin,
