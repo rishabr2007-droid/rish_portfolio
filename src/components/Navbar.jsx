@@ -219,10 +219,10 @@ export default function Navbar() {
 
           {/* RIGHT: Theme Toggle and Hire Me - side by side on desktop */}
           <div className="md:inline-block">
-            <div className={`${glassContainer.replace('p-1.5', 'p-1')}`}>
-              <ThemeToggle />
-            </div>
             <div className="flex items-center gap-2">
+              <div className={`${glassContainer.replace('p-1.5', 'p-1')}`}>
+                <ThemeToggle />
+              </div>
               <a
                 href="#contact"
                 className="flex items-center gap-2 px-4 py-2 rounded-xl bg-accent text-white text-xs font-medium uppercase tracking-wider transition-colors hover:bg-accentSecondary dark:text-white"
