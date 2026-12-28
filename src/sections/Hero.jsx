@@ -26,7 +26,7 @@ export default function Hero() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.1 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-secondary text-accent text-xs font-semibold mb-6 shadow-soft dark:border-border dark:bg-secondary"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-secondary text-accent text-xs font-semibold mb-6 shadow-soft dark:border-dark-border dark:bg-dark-secondary"
         >
           HELLO, I'M
         </motion.div>
@@ -56,7 +56,7 @@ export default function Hero() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.4 }}
-          className="text-secondaryText dark:text-secondaryText text-lg md:text-xl leading-relaxed mb-8 max-w-lg"
+          className="text-secondaryText dark:text-dark-secondaryText text-lg md:text-xl leading-relaxed mb-8 max-w-lg"
         >
           I'm a B.Sc. Computer Science with Data Analytics student at Sri Ramakrishna
           College of Arts and Science, interested in financial analysis, data-driven
@@ -87,7 +87,7 @@ export default function Hero() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.6 }}
-          className="flex items-center gap-3 text-secondaryText dark:text-secondaryText text-sm"
+          className="flex items-center gap-3 text-secondaryText dark:text-dark-secondaryText text-sm"
         >
           <span>Coimbatore, Tamil Nadu, India</span>
         </motion.div>

@@ -19,7 +19,7 @@ export default function Projects() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.1 }}
-          className="text-3xl md:text-4xl font-bold text-text dark:text-text mb-4 tracking-tight"
+          className="text-3xl md:text-4xl font-bold text-text dark:text-dark mb-4 tracking-tight"
         >
           Featured Projects
         </motion.h2>
@@ -28,7 +28,7 @@ export default function Projects() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.2 }}
-          className="text-secondaryText dark:text-secondaryText text-lg max-w-2xl mx-auto leading-relaxed"
+          className="text-secondaryText dark:text-dark-secondaryText text-lg max-w-2xl mx-auto leading-relaxed"
         >
           A selection of technical projects involving data analytics, machine learning and
           automation.
@@ -48,7 +48,7 @@ export default function Projects() {
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold border border-accent/20">
               {project.category}
             </span>
-            <span className="text-secondaryText text-xs uppercase tracking-wider">
+            <span className="text-secondaryText dark:text-dark-secondaryText text-xs uppercase tracking-wider">
               Featured
             </span>
           </div>
@@ -58,7 +58,7 @@ export default function Projects() {
             animate="visible"
             variants={revealVariants}
             transition={{ delay: 0.4 }}
-            className="font-heading text-3xl md:text-4xl font-bold text-text dark:text-text mb-6 tracking-tight"
+            className="font-heading text-3xl md:text-4xl font-bold text-text dark:text-dark mb-6 tracking-tight"
           >
             {project.title}
           </motion.h3>
@@ -68,30 +68,30 @@ export default function Projects() {
             animate="visible"
             variants={revealVariants}
             transition={{ delay: 0.5 }}
-            className="text-secondaryText dark:text-secondaryText text-lg leading-relaxed mb-8"
+            className="text-secondaryText dark:text-dark-secondaryText text-lg leading-relaxed mb-8"
           >
             {project.description}
           </motion.div>
 
           <div className="space-y-6">
             <div>
-              <h4 className="font-heading font-bold text-lg text-text dark:text-text mb-3">
+              <h4 className="font-heading font-bold text-lg text-text dark:text-dark mb-3">
                 My Contribution
               </h4>
-              <p className="text-secondaryText dark:text-secondaryText text-lg leading-relaxed">
+              <p className="text-secondaryText dark:text-dark-secondaryText text-lg leading-relaxed">
                 {project.contribution}
               </p>
             </div>
 
             <div>
-              <h4 className="font-heading font-bold text-lg text-text dark:text-text mb-3">
+              <h4 className="font-heading font-bold text-lg text-text dark:text-dark mb-3">
                 Tools &amp; Technologies
               </h4>
               <div className="flex flex-wrap gap-3">
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="px-4 py-2 rounded-lg bg-secondary text-accent text-xs font-medium border border-accent/20"
+                    className="px-4 py-2 rounded-lg bg-secondary dark:bg-dark-secondary text-accent text-xs font-medium border border-accent/20"
                   >
                     {tech}
                   </span>
@@ -105,13 +105,13 @@ export default function Projects() {
                   <span className="text-secondaryText text-xs uppercase tracking-wider block mb-1">
                     Status
                   </span>
-                  <span className="font-medium text-text">{project.status}</span>
+                  <span className="font-medium text-text dark:text-dark">{project.status}</span>
                 </div>
                 <div>
                   <span className="text-secondaryText text-xs uppercase tracking-wider block mb-1">
                     Internship
                   </span>
-                  <span className="font-medium text-text">{project.internship}</span>
+                  <span className="font-medium text-text dark:text-dark">{project.internship}</span>
                 </div>
               </div>
               <div className="flex gap-4">
@@ -135,7 +135,7 @@ export default function Projects() {
             animate="visible"
             variants={revealVariants}
             transition={{ delay: 0.4 }}
-            className="relative h-[400px] md:h-[500px] rounded-2xl bg-secondary dark:bg-secondary border border-border dark:border-border overflow-hidden shadow-card"
+            className="relative h-[400px] md:h-[500px] rounded-2xl bg-secondary dark:bg-dark-secondary border border-border dark:border-dark-border overflow-hidden shadow-card"
           >
             <img
               src={project.image}
@@ -145,11 +145,11 @@ export default function Projects() {
             />
             <div className="absolute inset-0 bg-black/10" />
             <div className="absolute bottom-6 left-6 right-6">
-              <div className="bg-white/90 dark:bg-white/10 backdrop-blur p-4 rounded-xl border border-border dark:border-border shadow-card">
-                <h4 className="font-heading font-bold text-lg text-text dark:text-text mb-2">
+              <div className="bg-white/90 dark:bg-white/10 backdrop-blur p-4 rounded-xl border border-border dark:border-dark-border shadow-card">
+                <h4 className="font-heading font-bold text-lg text-text dark:text-dark mb-2">
                   Project Overview
                 </h4>
-                <p className="text-secondaryText dark:text-secondaryText text-sm leading-relaxed">
+                <p className="text-secondaryText dark:text-dark-secondaryText text-sm leading-relaxed">
                   Interactive Power BI dashboard comparing historical stock
                   performance of four Indian companies with KPI cards, charts and
                   filtering by company and date.
@@ -166,7 +166,7 @@ export default function Projects() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.6 }}
-          className="text-secondaryText dark:text-secondaryText text-sm"
+          className="text-secondaryText dark:text-dark-secondaryText text-sm"
         >
           More projects will be added as they are completed and approved.
         </motion.p>

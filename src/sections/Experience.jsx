@@ -38,7 +38,7 @@ export default function Experience() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.1 }}
-          className="text-3xl md:text-4xl font-bold text-text dark:text-text mb-4 tracking-tight"
+          className="text-3xl md:text-4xl font-bold text-text dark:text-dark mb-4 tracking-tight"
         >
           Experience &amp; Leadership
         </motion.h2>
@@ -55,23 +55,23 @@ export default function Experience() {
         >
           <div className="flex items-center gap-2 mb-8">
             <Briefcase className="w-5 h-5 text-accent" />
-            <h3 className="font-heading font-bold text-lg text-text dark:text-text">Experience</h3>
+            <h3 className="font-heading font-bold text-lg text-text dark:text-dark">Experience</h3>
           </div>
           <div className="relative pl-8">
-            <div className="absolute left-0 top-2 w-0.5 h-full bg-border dark:border-border" />
+            <div className="absolute left-0 top-2 w-0.5 h-full bg-border dark:border-dark-border" />
             <div className="relative mb-10 last:mb-0">
               <div className="absolute left-[-8px] top-3 w-4 h-4 rounded-full bg-accent border-2 border-secondary" />
               <div className="flex justify-between mb-2">
-                <span className="pl-6 font-medium text-text dark:text-text">{experience.role}</span>
-                <span className="text-xs text-secondaryText dark:text-secondaryText">{experience.duration}</span>
+                <span className="pl-6 font-medium text-text dark:text-dark">{experience.role}</span>
+                <span className="text-xs text-secondaryText dark:text-dark-secondaryText">{experience.duration}</span>
               </div>
               <h4 className="font-bold text-accent mb-1 pl-6">
                 {experience.organisation}
               </h4>
-              <p className="pl-6 text-xs text-secondaryText dark:text-secondaryText mb-3">
+              <p className="pl-6 text-xs text-secondaryText dark:text-dark-secondaryText mb-3">
                 {experience.domain}
               </p>
-              <p className="pl-6 text-secondaryText dark:text-secondaryText text-sm leading-relaxed mb-4">
+              <p className="pl-6 text-secondaryText dark:text-dark-secondaryText text-sm leading-relaxed mb-4">
                 {experience.description}
               </p>
               <div className="pl-6 flex flex-wrap gap-2">
@@ -99,20 +99,20 @@ export default function Experience() {
           <div className="card p-6">
             <div className="flex items-center gap-2 mb-6">
               <GraduationCap className="w-5 h-5 text-accentSecondary" />
-              <h3 className="font-heading font-bold text-lg text-text dark:text-text">Leadership</h3>
+              <h3 className="font-heading font-bold text-lg text-text dark:text-dark">Leadership</h3>
             </div>
-            <h4 className="font-bold text-text dark:text-text mb-2">{leadership.event}</h4>
-            <p className="text-secondaryText dark:text-secondaryText text-sm mb-3 font-medium">
+            <h4 className="font-bold text-text dark:text-dark mb-2">{leadership.event}</h4>
+            <p className="text-secondaryText dark:text-dark-secondaryText text-sm mb-3 font-medium">
               {leadership.role}
             </p>
-            <p className="text-secondaryText dark:text-secondaryText text-sm leading-relaxed mb-6">
+            <p className="text-secondaryText dark:text-dark-secondaryText text-sm leading-relaxed mb-6">
               {leadership.description}
             </p>
-            <div className="grid grid-cols-2 gap-4 border-t border-border dark:border-border pt-6">
+            <div className="grid grid-cols-2 gap-4 border-t border-border dark:border-dark-border pt-6">
               {leadership.highlights.map((h) => (
                 <div key={h.label} className="text-center">
                   <div className="text-2xl font-bold font-heading text-accent">{h.value}</div>
-                  <div className="text-xs text-secondaryText dark:text-secondaryText uppercase tracking-wider">
+                  <div className="text-xs text-secondaryText dark:text-dark-secondaryText uppercase tracking-wider">
                     {h.label}
                   </div>
                 </div>

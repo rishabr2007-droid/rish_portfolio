@@ -17,7 +17,7 @@ export default function Skills() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.1 }}
-          className="text-3xl md:text-4xl font-bold text-text dark:text-text mb-4 tracking-tight"
+          className="text-3xl md:text-4xl font-bold text-text dark:text-dark mb-4 tracking-tight"
         >
           Technical Skills
         </motion.h2>
@@ -26,7 +26,7 @@ export default function Skills() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.2 }}
-          className="text-secondaryText dark:text-secondaryText text-lg max-w-2xl mx-auto leading-relaxed"
+          className="text-secondaryText dark:text-dark-secondaryText text-lg max-w-2xl mx-auto leading-relaxed"
         >
           Practical exposure through coursework, projects and my Financial Analyst internship.
           Skill levels are represented honestly — no exaggeration.
@@ -47,7 +47,7 @@ export default function Skills() {
               <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
                 <span className="text-sm">{category.category.charAt(0)}</span>
               </div>
-              <h3 className="font-heading font-bold text-lg text-text dark:text-text">
+              <h3 className="font-heading font-bold text-lg text-text dark:text-dark">
                 {category.category}
               </h3>
             </div>
@@ -61,7 +61,7 @@ export default function Skills() {
                   transition={{ delay: 0.4 + index * 0.05 }}
                   className="flex justify-between items-center p-3 rounded-lg border border-border bg-secondary transition-colors hover:border-accent hover:bg-accent/5"
                 >
-                  <span className="text-secondaryText dark:text-secondaryText">{skill.name}</span>
+                  <span className="text-secondaryText dark:text-dark-secondaryText">{skill.name}</span>
                   {skill.level ? (
                     <span className="text-accent dark:text-accentSecondary font-medium text-xs">
                       {skill.level}

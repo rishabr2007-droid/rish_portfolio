@@ -73,7 +73,7 @@ export default function Contact() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.1 }}
-          className="text-3xl md:text-4xl font-bold text-text dark:text-text mb-4 tracking-tight"
+          className="text-3xl md:text-4xl font-bold text-text dark:text-dark mb-4 tracking-tight"
         >
           Let's Connect
         </motion.h2>
@@ -82,7 +82,7 @@ export default function Contact() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.2 }}
-          className="text-secondaryText dark:text-secondaryText text-lg max-w-2xl mx-auto leading-relaxed mb-12"
+          className="text-secondaryText dark:text-dark-secondaryText text-lg max-w-2xl mx-auto leading-relaxed mb-12"
         >
           I'm interested in internships, collaborations and opportunities involving data
           analytics, financial research and machine learning.
@@ -106,18 +106,18 @@ export default function Contact() {
                 <item.icon className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-secondaryText dark:text-secondaryText">
+                <p className="text-xs font-semibold uppercase tracking-wider text-secondaryText dark:text-dark-secondaryText">
                   {item.label}
                 </p>
                 {item.clickable && item.href ? (
                   <a
                     href={item.href}
-                    className="font-medium text-text dark:text-text hover:text-accent transition-colors"
+                    className="font-medium text-text dark:text-dark hover:text-accent transition-colors"
                   >
                     {item.value}
                   </a>
                 ) : (
-                  <p className="font-medium text-text dark:text-text">{item.value}</p>
+                  <p className="font-medium text-text dark:text-dark">{item.value}</p>
                 )}
               </div>
             </div>
@@ -138,11 +138,11 @@ export default function Contact() {
                       target: '_blank',
                       rel: 'noopener noreferrer',
                     })}
-                    className="flex items-center gap-3 px-4 py-3 rounded-lg border border-border bg-secondary dark:bg-secondary text-text dark:text-text hover:bg-accent hover:text-white hover:border-accent transition-colors"
+                    className="flex items-center gap-3 px-4 py-3 rounded-lg border border-border bg-secondary dark:bg-dark-secondary text-text dark:text-dark hover:bg-accent hover:text-white hover:border-accent transition-colors"
                   >
                   <link.icon className="w-4 h-4" />
                   <span className="text-sm font-medium">{link.label}</span>
-                  <span className="ml-auto text-xs text-secondaryText dark:text-secondaryText">
+                  <span className="ml-auto text-xs text-secondaryText dark:text-dark-secondaryText">
                     {link.label === 'Email' ? '' : 'opens in new tab'}
                   </span>
                   <ArrowRight className="w-3 h-3" />
@@ -167,14 +167,14 @@ export default function Contact() {
               <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center text-accent mx-auto mb-6">
                 <Mail className="w-8 h-8" />
               </div>
-              <h3 className="font-heading font-bold text-lg text-text dark:text-text mb-2">
+              <h3 className="font-heading font-bold text-lg text-text dark:text-dark mb-2">
                 Get in Touch via Email
               </h3>
-              <p className="text-secondaryText dark:text-secondaryText text-sm max-w-md mx-auto mb-6">
+              <p className="text-secondaryText dark:text-dark-secondaryText text-sm max-w-md mx-auto mb-6">
                 Reach out directly at
                 <br />
                 <div className="flex items-center justify-center gap-2">
-                  <span className="font-medium text-text dark:text-text">rishabr2007@gmail.com</span>
+                  <span className="font-medium text-text dark:text-dark">rishabr2007@gmail.com</span>
                   <button
                     onClick={copyEmail}
                     className="text-xs font-medium text-accent hover:text-accentSecondary transition-colors px-2 py-1 rounded bg-accent/5"

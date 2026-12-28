@@ -57,7 +57,7 @@ export default function About() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.1 }}
-          className="text-3xl md:text-4xl font-bold text-text dark:text-text mb-4 tracking-tight"
+          className="text-3xl md:text-4xl font-bold text-text dark:text-dark mb-4 tracking-tight"
         >
           About Me
         </motion.h2>
@@ -66,7 +66,7 @@ export default function About() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.2 }}
-          className="text-secondaryText dark:text-secondaryText text-lg max-w-2xl mx-auto leading-relaxed"
+          className="text-secondaryText dark:text-dark-secondaryText text-lg max-w-2xl mx-auto leading-relaxed"
         >
           I'm Rishab P., a B.Sc. Computer Science with Data Analytics student at Sri Ramakrishna
           College of Arts and Science.
@@ -82,19 +82,19 @@ export default function About() {
           className="md:col-span-7 space-y-8"
         >
           <div className="card p-8">
-            <p className="text-secondaryText dark:text-secondaryText leading-relaxed">
+            <p className="text-secondaryText dark:text-dark-secondaryText leading-relaxed">
               I'm interested in financial analysis, data-driven research, artificial intelligence
               and machine learning.
             </p>
           </div>
           <div className="card p-8">
-            <p className="text-secondaryText dark:text-secondaryText leading-relaxed">
+            <p className="text-secondaryText dark:text-dark-secondaryText leading-relaxed">
               I have practical exposure to Python, Excel and Power BI through projects and my
               Financial Analyst internship at Edify Equity.
             </p>
           </div>
           <div className="card p-8">
-            <p className="text-secondaryText dark:text-secondaryText leading-relaxed">
+            <p className="text-secondaryText dark:text-dark-secondaryText leading-relaxed">
               I also enjoy exploring new technologies and developing practical solutions using data
               and automation.
             </p>
@@ -117,10 +117,10 @@ export default function About() {
                 <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center mx-auto mb-3 text-accent">
                   <card.icon className="w-5 h-5" />
                 </div>
-                <div className="text-xs text-secondaryText dark:text-secondaryText uppercase tracking-wider font-medium mb-1">
+                <div className="text-xs text-secondaryText dark:text-dark-secondaryText uppercase tracking-wider font-medium mb-1">
                   {card.label}
                 </div>
-                <div className="text-lg font-semibold text-text dark:text-text">{card.value}</div>
+                <div className="text-lg font-semibold text-text dark:text-dark">{card.value}</div>
               </div>
             ))}
           </div>

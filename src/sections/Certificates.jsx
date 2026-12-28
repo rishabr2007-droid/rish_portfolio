@@ -34,7 +34,7 @@ export default function Certificates() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.1 }}
-          className="text-3xl md:text-4xl font-bold text-text dark:text-text mb-4 tracking-tight"
+          className="text-3xl md:text-4xl font-bold text-text dark:text-dark mb-4 tracking-tight"
         >
           Certifications
         </motion.h2>
@@ -43,7 +43,7 @@ export default function Certificates() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.2 }}
-          className="text-secondaryText dark:text-secondaryText text-lg max-w-2xl mx-auto leading-relaxed mb-6"
+          className="text-secondaryText dark:text-dark-secondaryText text-lg max-w-2xl mx-auto leading-relaxed mb-6"
         >
           Professional certifications and continuous learning across different domains.
         </motion.p>
@@ -62,10 +62,10 @@ export default function Certificates() {
             className="card p-0 rounded-2xl border border-border shadow-soft overflow-hidden flex flex-col h-full"
           >
             <div className="p-5 flex-1 flex flex-col">
-              <h3 className="font-heading font-bold text-base text-text dark:text-text mb-2 leading-snug">
+              <h3 className="font-heading font-bold text-base text-text dark:text-dark mb-2 leading-snug">
                 {cert.title}
               </h3>
-              <p className="text-secondaryText dark:text-secondaryText text-sm mb-4">
+              <p className="text-secondaryText dark:text-dark-secondaryText text-sm mb-4">
                 {cert.organisation} · {cert.date}
               </p>
 

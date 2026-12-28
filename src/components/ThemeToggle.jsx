@@ -11,7 +11,7 @@ export default function ThemeToggle() {
       className="w-9 h-9 rounded-lg flex items-center justify-center transition-colors duration-300 dark:hover:bg-accent/20"
     >
       {theme === 'light' ? (
-        <Moon className="w-5 h-5 text-text dark:text-[#E5E5E5]" />
+        <Moon className="w-5 h-5 text-text dark:text-dark" />
       ) : (
         <Sun className="w-5 h-5 text-accent" />
       )}

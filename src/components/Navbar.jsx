@@ -48,7 +48,7 @@ export default function Navbar() {
           setActiveSection(mostVisible.target.id)
         }
       },
-      { threshold: 0.1, rootMargin: '-100px 0% -70% 0%' }
+      { threshold: 0.1, rootMargin: '-100px 0% -10% 0%' }
     )
 
     const sectionIds = links.map((link) => link.hash.slice(1))
@@ -83,7 +83,7 @@ export default function Navbar() {
               key={link.name}
               href={link.hash}
               onClick={closeMenu}
-              className={`nav-link ${scrolled ? '' : 'text-text/80'} ${activeSection === link.name.toLowerCase() ? 'nav-link-active' : ''} dark:text-[#E5E5E5]`}
+              className={`nav-link ${scrolled ? '' : 'text-text/80'} ${activeSection === link.name.toLowerCase() ? 'nav-link-active' : ''} dark:text-dark`}
             >
               {link.name}
             </a>
@@ -95,7 +95,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className="md:hidden p-2 rounded-md text-text dark:text-[#E5E5E5] hover:bg-accent/5 transition-colors"
+          className="md:hidden p-2 rounded-md text-text dark:text-dark hover:bg-accent/5 transition-colors"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
           aria-label="Toggle mobile menu"
@@ -110,7 +110,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-[#121212] border-b border-white/10 dark:border-white/20"
+            className="md:hidden bg-dark-primary border-b border-white/10 dark:border-white/20"
             style={{ overflow: 'hidden' }}
           >
             <div className="px-6 py-8 space-y-4">
@@ -119,7 +119,7 @@ export default function Navbar() {
                   key={link.name}
                   href={link.hash}
                   onClick={closeMenu}
-                  className={`block px-4 py-3 rounded-lg text-sm font-medium text-text dark:text-[#E5E5E5] hover:bg-accent/5 hover:text-accent transition-colors ${
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium text-text dark:text-dark hover:bg-accent/5 hover:text-accent transition-colors ${
                     activeSection === link.name.toLowerCase() ? 'nav-link-active' : ''
                   }`}
                 >

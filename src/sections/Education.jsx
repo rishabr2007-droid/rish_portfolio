@@ -47,7 +47,7 @@ export default function Education() {
           animate="visible"
           variants={revealVariants}
           transition={{ delay: 0.1 }}
-          className="text-3xl md:text-4xl font-bold text-text dark:text-text mb-4 tracking-tight"
+          className="text-3xl md:text-4xl font-bold text-text dark:text-dark mb-4 tracking-tight"
         >
           Education
         </motion.h2>
@@ -71,25 +71,25 @@ export default function Education() {
             </div>
             <div className="flex-1">
               <div className="flex items-baseline gap-3 mb-1">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-secondaryText dark:text-secondaryText">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-secondaryText dark:text-dark-secondaryText">
                   {edu.level}
                 </span>
                 <span className="text-xs font-medium text-accentSecondary dark:text-accentSecondary ml-auto">
                   {edu.duration}
                 </span>
               </div>
-              <h3 className="font-heading font-bold text-lg text-text dark:text-text mb-1">
+              <h3 className="font-heading font-bold text-lg text-text dark:text-dark mb-1">
                 {edu.degree}
               </h3>
-              <p className="text-secondaryText dark:text-secondaryText text-sm mb-4">
+              <p className="text-secondaryText dark:text-dark-secondaryText text-sm mb-4">
                 {edu.institution}
               </p>
-              <div className="flex items-center gap-4 pt-4 border-t border-border dark:border-border">
+              <div className="flex items-center gap-4 pt-4 border-t border-border dark:border-dark-border">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-border dark:border-border flex items-center justify-center text-accent font-bold text-xs">
+                  <div className="w-8 h-8 rounded-full bg-border dark:border-dark-border flex items-center justify-center text-accent font-bold text-xs">
                     {edu.metricLabel.charAt(0)}
                   </div>
-                  <span className="font-semibold text-text dark:text-text">{edu.metricLabel}:</span>
+                  <span className="font-semibold text-text dark:text-dark">{edu.metricLabel}:</span>
                 </div>
                 <span className="font-heading font-bold text-lg text-accent dark:text-accentSecondary">
                   {edu.metricValue}
