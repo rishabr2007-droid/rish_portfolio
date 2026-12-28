@@ -17,7 +17,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative container-section flex flex-col md:flex-row items-center gap-12 min-h-[85vh]"
+      className="relative container-section pt-24 xl:pt-32 flex flex-col md:flex-row items-center gap-12 min-h-[85vh]"
     >
       {/* Left Column: Text Content */}
       <div className="flex-1 md:flex-1 order-1 md:order-1">
