@@ -217,17 +217,19 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* RIGHT: Theme Toggle Container - visible on desktop, hidden on mobile */}
+          {/* RIGHT: Theme Toggle and Hire Me - side by side on desktop */}
           <div className="md:inline-block">
             <div className={`${glassContainer.replace('p-1.5', 'p-1')}`}>
               <ThemeToggle />
             </div>
-            <a
-              href="#contact"
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent text-white text-xs font-medium uppercase tracking-wider transition-colors hover:bg-accentSecondary dark:text-white"
-            >
-              Hire Me
-            </a>
+            <div className="flex items-center gap-2">
+              <a
+                href="#contact"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-accent text-white text-xs font-medium uppercase tracking-wider transition-colors hover:bg-accentSecondary dark:text-white"
+              >
+                Hire Me
+              </a>
+            </div>
           </div>
 
           {/* MOBILE: Theme Toggle (hidden on desktop) */}
