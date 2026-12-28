@@ -218,7 +218,7 @@ export default function Navbar() {
           </div>
 
           {/* RIGHT: Theme Toggle Container - visible on desktop, hidden on mobile */}
-          <div className="hidden md">
+          <div className="md:inline-block">
             <div className={`${glassContainer.replace('p-1.5', 'p-1')}`}>
               <ThemeToggle />
             </div>
