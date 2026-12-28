@@ -87,7 +87,7 @@ export default function Footer() {
                 href="https://www.linkedin.com/in/rishab-p-858644370"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-lg border border-border flex items-center justify-center text-secondaryText dark:text-dark-secondaryText hover:bg-accent hover:text-white transition-colors"
+                className="w-10 h-10 rounded-lg border border-border flex items-center justify-center text-secondaryText dark:text-dark-secondaryText hover:bg-accent hover:text-dark transition-colors"
                 aria-label="LinkedIn"
               >
                 <LinkedInIcon className="w-5 h-5" />
@@ -96,7 +96,7 @@ export default function Footer() {
                 href="https://github.com/rishabr2007-droid"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-lg border border-border flex items-center justify-center text-secondaryText dark:text-dark-secondaryText hover:bg-accent hover:text-white transition-colors"
+                className="w-10 h-10 rounded-lg border border-border flex items-center justify-center text-secondaryText dark:text-dark-secondaryText hover:bg-accent hover:text-dark transition-colors"
                 aria-label="GitHub"
               >
                 <GithubIcon className="w-5 h-5" />

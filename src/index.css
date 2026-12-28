@@ -63,6 +63,26 @@
   *:focus-visible {
     @apply outline-none ring-2 ring-accent ring-offset-2 rounded;
   }
+
+  /* Liquid glass warm theme variables - Light mode */
+  html {
+    --liquid-surface: rgba(253, 245, 235, 0.72);
+    --liquid-border: rgba(240, 120, 36, 0.16);
+    --liquid-active: rgba(253, 248, 240, 0.88);
+    --liquid-active-border: rgba(240, 120, 36, 0.32);
+    --liquid-shadow: 0 10px 30px -6px rgba(240, 120, 36, 0.06);
+    --liquid-highlight: rgba(255, 255, 255, 0.55);
+  }
+
+  /* Liquid glass warm theme variables - Dark mode */
+  html.dark {
+    --liquid-surface: rgba(20, 20, 22, 0.72);
+    --liquid-border: rgba(240, 120, 36, 0.14);
+    --liquid-active: rgba(30, 30, 32, 0.85);
+    --liquid-active-border: rgba(240, 120, 36, 0.28);
+    --liquid-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.4);
+    --liquid-highlight: rgba(255, 255, 255, 0.06);
+  }
 }
 
 @layer components {

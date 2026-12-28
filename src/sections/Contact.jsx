@@ -124,7 +124,7 @@ export default function Contact() {
           ))}
 
           <div className="mt-8 pt-6 border-t border-border">
-            <p className="text-xs font-semibold uppercase tracking-wider text-secondaryText mb-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-secondaryText dark:text-dark-secondaryText mb-4">
               Connect Directly
             </p>
             <div className="space-y-3">
@@ -138,7 +138,7 @@ export default function Contact() {
                       target: '_blank',
                       rel: 'noopener noreferrer',
                     })}
-                    className="flex items-center gap-3 px-4 py-3 rounded-lg border border-border bg-secondary dark:bg-dark-secondary text-text dark:text-dark hover:bg-accent hover:text-white hover:border-accent transition-colors"
+                    className="flex items-center gap-3 px-4 py-3 rounded-lg border border-border bg-secondary dark:bg-dark-secondary text-text dark:text-dark hover:bg-accent hover:text-dark hover:border-accent transition-colors"
                   >
                   <link.icon className="w-4 h-4" />
                   <span className="text-sm font-medium">{link.label}</span>

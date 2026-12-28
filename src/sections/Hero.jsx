@@ -38,7 +38,7 @@ export default function Hero() {
           transition={{ delay: 0.2 }}
           className="font-heading text-5xl md:text-6xl font-bold text-text dark:text-accent leading-tight mb-6 text-balance"
         >
-          RISHAB P.
+          RISHAB P
         </motion.h1>
 
         <motion.div

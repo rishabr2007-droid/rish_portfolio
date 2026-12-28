@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { FileText } from 'lucide-react'
 import { certificates } from '../data/certificates'
+import CertificateViewer from '../components/CertificateViewer'
 
 export default function Certificates() {
   const isReducedMotion = useReducedMotion()
+  const [openCertificate, setOpenCertificate] = useState(null)
 
   const revealVariants = {
     hidden: { opacity: 0, y: isReducedMotion ? 0 : 24 },
@@ -25,6 +27,14 @@ export default function Certificates() {
       }
 
   const visibleCertificates = certificates.filter((c) => c.visible)
+
+  const handleViewCertificate = (cert) => {
+    setOpenCertificate(cert)
+  }
+
+  const handleCloseViewer = () => {
+    setOpenCertificate(null)
+  }
 
   return (
     <section id="certificates" className="container-section">
@@ -69,20 +79,18 @@ export default function Certificates() {
                 {cert.organisation} · {cert.date}
               </p>
 
-              {/* View Certificate button - opens PDF in new tab */}
+              {/* View Certificate button - opens in modal viewer */}
               {cert.hasPdf && cert.pdf ? (
-                <a
-                  href={cert.pdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  onClick={() => handleViewCertificate(cert)}
                   className="w-full btn-primary flex items-center justify-center gap-2 mt-auto"
                 >
                   <FileText className="w-4 h-4" /> View Certificate
-                </a>
+                </button>
               ) : (
                 <button
                   disabled
-                  className="w-full btn-ghost flex items-center justify-center gap-2 border-border text-secondaryText/50 cursor-not-allowed opacity-80 mt-auto"
+                  className="w-full btn-ghost flex items-center justify-center gap-2 border-border text-secondaryText/50 dark:text-dark-secondaryText/50 cursor-not-allowed opacity-80 mt-auto"
                 >
                   <FileText className="w-4 h-4" /> View Certificate
                 </button>
@@ -92,11 +100,20 @@ export default function Certificates() {
         ))}
         {visibleCertificates.length === 0 && (
           <div className="col-span-3 card p-16 text-center">
-            <FileText className="w-12 h-12 mx-auto text-secondaryText/30 mb-4" />
-            <p className="text-secondaryText">No certificates available.</p>
+            <FileText className="w-12 h-12 mx-auto text-secondaryText/30 dark:text-dark-secondaryText/30 mb-4" />
+            <p className="text-secondaryText dark:text-dark-secondaryText">No certificates available.</p>
           </div>
         )}
       </div>
+
+      {/* Certificate Viewer Modal */}
+      {openCertificate && (
+        <CertificateViewer
+          isOpen={true}
+          onClose={handleCloseViewer}
+          certificate={openCertificate}
+        />
+      )}
     </section>
   )
 }
