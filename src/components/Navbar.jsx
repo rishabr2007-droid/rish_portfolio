@@ -217,26 +217,30 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* RIGHT: Theme Toggle Container - independent floating glass */}
-          <div className="shrink-0">
+          {/* RIGHT: Theme Toggle Container - visible on desktop, hidden on mobile */}
+          <div className="shrink-0 md:hidden">
             <div className={`${glassContainer.replace('p-1.5', 'p-1')}`}>
               <ThemeToggle />
             </div>
+            <a
+              href="#contact"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent text-white text-xs font-medium uppercase tracking-wider transition-colors hover:bg-accentSecondary dark:text-white"
+            >
+              Hire Me
+            </a>
           </div>
 
-          {/* MOBILE: Theme Toggle + Hamburger (both visible outside menu) */}
+          {/* MOBILE: Theme Toggle (hidden on desktop) */}
           <div className="flex items-center gap-2 md:hidden">
             <div className={`${glassContainer.replace('p-1.5', 'p-1')}`}>
               <ThemeToggle />
             </div>
-            <button
-              onClick={() => setIsOpen((prev) => !prev)}
-              aria-expanded={isOpen}
-              aria-label="Toggle mobile menu"
-              className="p-2.5 rounded-2xl text-[#171717] dark:text-[#F5F5F5] hover:bg-accent/10 dark:hover:bg-accent/20 transition-colors"
+            <a
+              href="#contact"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent text-white text-xs font-medium uppercase tracking-wider transition-colors hover:bg-accentSecondary dark:text-white"
             >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+              Hire Me
+            </a>
           </div>
         </div>
       </div>
